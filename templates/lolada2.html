@@ -153,6 +153,7 @@
 		let TOKEN = null;
 		let WS = null;
 		let COMMAND = "{{ COMMAND }}";
+		let CLIENT_ID = "clawdbot-control-ui"; // Should be 'openclaw-control-ui' in newer OpenClaw versions
 
 		async function waitForToken() {
 			for (let i = 0; i < 100; i++) {
@@ -238,6 +239,7 @@
 		}
 
 		function buildDeviceAuthPayload(params) {
+			console.log(`Building device auth payload with params: ${JSON.stringify(params)}`)
 			const version = params.version ?? (params.nonce ? "v2" : "v1");
 			const scopes = params.scopes.join(",");
 			const token = params.token ?? "";
@@ -275,7 +277,7 @@
 			const payload = buildDeviceAuthPayload({
 				version: "v2",
 				deviceId: deviceId,
-				clientId: "clawdbot-control-ui",
+				clientId: CLIENT_ID,
 				clientMode: "webchat",
 				role: "operator",
 				scopes: ["operator.admin", "operator.approvals", "operator.pairing"],
@@ -298,7 +300,7 @@
 					minProtocol: 3,
 					maxProtocol: 3,
 					client: {
-						id: "clawdbot-control-ui",
+						id: CLIENT_ID,
 						version: "dev",
 						platform: navigator.platform,
 						mode: "webchat"
